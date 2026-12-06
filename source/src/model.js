@@ -96,7 +96,7 @@ M.make = function(S,type,d,at){
   else if(el.type==='drape'&&(el.kind==='backdrop'||E.isTie(el)))el.y=0;
   else if(el.type==='drape')el.y=main?Math.max(0,main.y+main.h-el.h+100):Math.max(0,S.room.h-el.h-300);
   else el.y=main?Math.round(main.y+main.h*0.6-el.h/2):Math.round(S.room.h*0.5);
-  M.clamp(S,el);el.z=M.autoZ(S,el);
+  M.clamp(S,el);el.z=M.autoZ(S,el);if(M.ornZ)M.ornZ(S,el);
   return el;
 };
 M.clamp = function(S,el){

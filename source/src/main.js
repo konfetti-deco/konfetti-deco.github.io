@@ -157,7 +157,7 @@ function stageK(){var z=$('#zoomer'),w=z?z.offsetWidth:0;return w?S.room.w/w:8}
 function handlesFor(el){
   if(el.type==='balloon'||el.type==='person')return [];
   if(el.type==='foil')return [];
-  if((E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&el.kind!=='wreath'&&el.kind!=='led'))return ['w','e','n','ne'];
+  if((E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&E.xFree(el)))return ['w','e','n','ne'];
   return ['w','e','ne'];
 }
 /* the selection frame: plain HTML over the picture, moved by style only */
@@ -1172,7 +1172,7 @@ function onUp(ev){
   if(d.mode==='gsize'){if(d.moved){UI.nextLabel='Размер группы: '+Math.round((d.s||1)*100)+' %';commit()}return}
   if(d.mode==='bg'){if(!d.moved&&!d.hand&&(UI.sel||UI.multi)){UI.sel=null;UI.multi=null;UI.ced=null;render()}return}
   if(d.mode==='gmove'){if(d.moved){commit();return}var gid=picked(ev);if(gid)toggleMulti(gid);return}
-  if(d.moved){M.clamp(S,d.el);if(d.rid)d.rid.forEach(function(r){M.clamp(S,r.e)});commit();return}
+  if(d.moved){M.clamp(S,d.el);if(d.mode==='move'&&M.ornZ&&UI.mv!=='floor')M.ornZ(S,d.el);if(d.rid)d.rid.forEach(function(r){M.clamp(S,r.e)});commit();return}
   if(d.inOv){ // a tap inside the frame: pick what is really under the finger
     var id=picked(ev);
     if(d.many&&id){toggleMulti(id);return}

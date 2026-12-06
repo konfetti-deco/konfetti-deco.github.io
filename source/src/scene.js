@@ -493,7 +493,7 @@ SC.render = function(S,R,opt){
       else{s+='<circle cx="'+n1(w/2)+'" cy="'+n1(h/2)+'" r="'+n1(w/2)+'" fill="'+bgrad(fc,'chrome')+'"/>'}
       s+='</g>';
     }
-    else if(el.type==='xmas'){s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent"/>'+SC.xmas(el,{uid:uid,bgrad:bgrad})}
+    else if(el.type==='xmas'){s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent"/>'+SC.xmas(el,{uid:uid,bgrad:bgrad,def:function(k,mk){if(!ldefs[k])ldefs[k]=mk(lid+'-'+k);return 'url(#'+lid+'-'+k+')'}})}
     else if(el.type==='flora'){
       var fq=E.floraPlan(el),lay2=SC.flora(el,fq),fcs=(el.cols&&el.cols.length?el.cols:[pal.bal[3],pal.c[3],pal.bal[4]]);
       s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent" pointer-events="none"/><g filter="url(#'+uid+'-sh2)">';

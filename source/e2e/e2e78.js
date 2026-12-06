@@ -5,15 +5,16 @@ let fails=0,pass=0;const ok=(c,m)=>{if(c)pass++;else{fails++;console.log('  FAIL
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+path.resolve('dist/konstruktor-fotozon.html'));await p.waitForSelector('#canvas');await p.waitForTimeout(300);
  const ev=(f,a)=>p.evaluate(f,a);
+ const pick=(b,v)=>ev(([b,v])=>{const n=document.querySelector('#dock [data-pick="'+b+'"]');if(n){n.value=String(v);n.dispatchEvent(new Event('change',{bubbles:true}))}else document.querySelector('#dock [data-set="'+b+'"][data-val="'+v+'"]').click()},[b,v]);
  // the tool and its catalog
  await p.click('.tools button[title="Новый год"]');await p.waitForTimeout(200);
- ok(await p.$$eval('#fly [data-act="add"]',a=>a.length)===9,'nine items in «Новый год»');
+ ok(await p.$$eval('#fly [data-act="add"]',a=>a.length)===21,'21 items in «Новый год»');
  const names=await p.$$eval('#fly [data-act="add"]',a=>a.map(x=>x.textContent.trim()).join('|'));
  ok(/Арка с пуансеттиями/.test(names)&&/Морозный венок/.test(names)&&/Навес под потолком/.test(names)&&/LED-венок/.test(names),'arches, wreaths, canopy, LED wreath listed');
  // every catalog item: picture counts = plan counts, no undefined/NaN, no page error
  const audit=await ev(()=>{const g=D.GROUPS.find(g=>g.id==='xmas'),out=[];g.items.forEach((it,ii)=>{const el={id:'a'+ii,type:'xmas',x:0,y:0};for(const k in it.d)el[k]=JSON.parse(JSON.stringify(it.d[k]));M.fit(el);
-   const q=E.xmasPlan(el),svg=SC.xmas(el,{uid:'u',bgrad:c=>c}),cnt=re=>(svg.match(re)||[]).length;
-   out.push({n:it.name,bad:/undefined|NaN/.test(svg),balls:[cnt(/fill="#B89A4E"/g),q.balls],flowers:[cnt(/fill="#C9B53A"/g)/3,q.flowers],cones:[cnt(/fill="#4A2F1A"/g),q.cones],ic:[cnt(/stroke="#A9C6D6"/g),q.icicles],
+   const q=E.xmasPlan(el),svg=SC.xmas(el,{uid:'u',bgrad:c=>c,def:(k,mk)=>'url(#'+k+')'}),cnt=re=>(svg.match(re)||[]).length;
+   out.push({n:it.name,bad:/undefined|NaN/.test(svg),balls:[cnt(/fill="#(B89A4E|A9AEB6)"/g),q.balls],flowers:[cnt(/fill="#C9B53A"/g)/3,q.flowers],cones:[cnt(/fill="#4A2F1A"/g),q.cones],ic:[cnt(/stroke="#A9C6D6"/g),q.icicles],
      dots:[q.dots?cnt(/<circle[^>]*r="\d+" fill="#[0-9A-Fa-f]{6}"\/>/g):0,q.dots],rib:[cnt(/stroke-width="3"\/>/g)-(el.kind==='canopy'?0:0),q.ribbons]})});return out});
  audit.forEach(a=>{ok(!a.bad,a.n+': no undefined/NaN in the picture');ok(a.balls[0]===a.balls[1],a.n+': balls drawn '+a.balls[0]+' = plan '+a.balls[1]);ok(a.flowers[0]===a.flowers[1],a.n+': flowers '+a.flowers.join(' vs '));
    ok(a.cones[0]===a.cones[1],a.n+': cones '+a.cones.join(' vs '));ok(a.ic[0]===a.ic[1],a.n+': icicles '+a.ic.join(' vs '))});
@@ -49,7 +50,7 @@ let fails=0,pass=0;const ok=(c,m)=>{if(c)pass++;else{fails++;console.log('  FAIL
  await p.click('#dock [data-set="e.bc"][data-val="#C4C8CF"]');await p.waitForTimeout(120);ok(await ev(()=>V.sel().bc==='#C4C8CF'),'balls silver');
  await p.click('#dock [data-set="e.bc2"][data-val=""]');await p.waitForTimeout(120);ok(await ev(()=>V.sel().bc2===undefined),'second colour removed');
  rows=await ev(()=>R.bom.find(g=>g.id==='xmas').rows.filter(r=>/^x_ball/.test(r.key)).map(r=>r.spec).join('|'));ok(rows==='цвет #C4C8CF','one ball colour in the estimate: '+rows);
- await p.click('#dock [data-set="e.bs"][data-val="60"]');await p.waitForTimeout(120);ok(await ev(()=>V.sel().bs===60&&R.bom.find(g=>g.id==='xmas').rows.some(r=>r.key==='x_ball60')),'6 cm balls');
+ await pick('e.bs',60);await p.waitForTimeout(120);ok(await ev(()=>V.sel().bs===60&&R.bom.find(g=>g.id==='xmas').rows.some(r=>r.key==='x_ball60')),'6 cm balls');
  await p.fill('#dock [data-bind="e.bn"]','17');await p.press('#dock [data-bind="e.bn"]','Enter');await p.waitForTimeout(150);
  ok(await ev(()=>V.sel().bn===17&&E.xmasPlan(V.sel()).balls===17&&R.bom.find(g=>g.id==='xmas').rows.filter(r=>r.key==='x_ball60').reduce((a,r)=>a+r.qty,0)===17),'17 balls by hand: drawn and counted');
  await p.click('#dock [data-set="e.bn"][data-val="0"]');await p.waitForTimeout(120);ok(await ev(()=>V.sel().bn===undefined),'balls counted automatically again');

@@ -245,7 +245,7 @@ V.con.secs.insp = function(){
 
 V.elColor = function(el){var pal=D.pal(S.palette);
   if(E.isBg(el))return SC.bgColor(el,pal);if(el.type==='garland'||el.type==='cluster')return (el.cols||pal.bal)[0];
-  if(el.type==='text')return el.color||(el.style==='gold'?SC.GOLD:el.style==='flat'?'#1B1F1D':pal.ink);if(el.type==='pic')return '#B9B4A8';if(el.type==='flora')return el.kind==='greens'?'#5C7F68':(el.cols||[pal.bal[3]])[0];if(el.type==='drape')return el.color||'#F4E9EC';if(el.type==='neon')return el.color;if(el.type==='xmas')return el.kind==='led'?'#FFD27A':(el.gc||D.XGR_C[el.gr]||'#2F5A3E');
+  if(el.type==='text')return el.color||(el.style==='gold'?SC.GOLD:el.style==='flat'?'#1B1F1D':pal.ink);if(el.type==='pic')return '#B9B4A8';if(el.type==='flora')return el.kind==='greens'?'#5C7F68':(el.cols||[pal.bal[3]])[0];if(el.type==='drape')return el.color||'#F4E9EC';if(el.type==='neon')return el.color;if(el.type==='xmas')return el.kind==='bow'?(el.rib||'#B3122E'):D.XORN[el.kind]?(el.bc||(el.kind==='beads'?'#D4AF37':'#B3122E')):el.kind==='led'?'#FFD27A':(el.gc||D.XGR_C[el.gr]||'#2F5A3E');
   if(el.type==='person')return el.color||D.PERSON_COL;
   return el.color||(el.type==='balloon'?pal.bal[0]:SC.GOLD)};
 V.con.secs.layers = function(){
@@ -665,7 +665,7 @@ V.optbar = function(){
       f('g.x','X',gb.x0,50,'Левый край группы от стены, мм')+f('g.y','↑',gb.y0,50,'Низ группы от пола, мм',0)+f('g.z','⤢',gz,50,'Ближняя к стене часть группы, мм',0,E.ZMAX)+
       '<span class="sp"></span>'+ib('copy','clip','Копировать (Ctrl+C)')+ib('gdup','copy','Дублировать (Ctrl+D)')+ib('lib-open','star','В мои шаблоны')+ib('glock','lock','Закрепить или открепить группу')+ib('ghide','eyeoff','Скрыть группу')+ib('gdel','del','Удалить выбранные (Del)','dng')+ib('gclear','x','Снять выделение (Esc)')}
   if(!el)return '<span class="ohint">Ничего не выбрано — коснитесь элемента на сцене или добавьте его инструментами слева</span>';
-  var big=E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||el.type==='xmas',st=big?50:10,free=(E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&el.kind!=='wreath'&&el.kind!=='led');
+  var big=E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||el.type==='xmas',st=big?50:10,free=(E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&E.xFree(el));
   f=function(bind,lab,v,step,t,min,max){return '<label class="nf" title="'+t+'"><b data-scrub="'+bind+'" data-sstep="'+step+'">'+lab+'</b><input type="number" inputmode="decimal" step="any" id="ob-'+bind.slice(2)+'" data-bind="'+bind+'" value="'+Math.round(v*10)/10+'"'+(min!=null?' min="'+min+'"':'')+(max!=null?' max="'+max+'"':'')+'></label>'};
   var h='<span class="onm" title="'+U.esc(V.elName(el))+'">'+U.esc(V.elName(el))+'</span><span class="sep"></span>';
   if(el.type==='text')h+=f('e.size','Буквы',el.size,10,'Высота букв, мм',40,600);

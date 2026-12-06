@@ -87,7 +87,19 @@ D.GROUPS = [
     {t:'xmas',name:'Венок с шишками',      d:{kind:'wreath',w:600,tp:26,gr:'mix',cn:true,bw:true,rib:'#1F3B2C'}},
     {t:'xmas',name:'Морозный венок',       d:{kind:'wreath',w:600,tp:28,gr:'frost',bl:true,bc:'#F4F4F2',bc2:'#C4C8CF',bs:60,cn:true,ic:true}},
     {t:'xmas',name:'Венок с шарами и огнями',d:{kind:'wreath',w:700,tp:28,gr:'pine',bl:true,bc:'#B3122E',bc2:'#D4AF37',bs:60,bw:true,rib:'#B3122E',lt:true,ltc:'warm',ltd:2}},
-    {t:'xmas',name:'LED-венок',            d:{kind:'led',w:500,ltc:'warm',ltd:3}}
+    {t:'xmas',name:'LED-венок',            d:{kind:'led',w:500,ltc:'warm',ltd:3}},
+    {t:'xmas',name:'Ёлочный шар · красный', d:{kind:'ball',w:100,bc:'#B3122E',bf:'gloss'}},
+    {t:'xmas',name:'Ёлочный шар · золото',  d:{kind:'ball',w:100,bc:'#D4AF37',bf:'mirror'}},
+    {t:'xmas',name:'Ёлочный шар · серебро', d:{kind:'ball',w:100,bc:'#C4C8CF',bf:'mirror'}},
+    {t:'xmas',name:'Шар с блёстками на нити',d:{kind:'ball',w:120,ln:350,bc:'#7A1022',bf:'glitter'}},
+    {t:'xmas',name:'Набор шаров · красный и золото',d:{kind:'balls',w:340,h:240,bs:100,bn:7,bc:'#B3122E',bc2:'#D4AF37',bf:'gloss'}},
+    {t:'xmas',name:'Набор шаров · золото и серебро',d:{kind:'balls',w:340,h:240,bs:100,bn:7,bc:'#D4AF37',bc2:'#C4C8CF',bf:'mirror'}},
+    {t:'xmas',name:'Бант · красный атлас', d:{kind:'bow',w:300,rib:'#B3122E',rt:'satin',tl:1}},
+    {t:'xmas',name:'Бант · золото, длинные хвосты',d:{kind:'bow',w:400,rib:'#D4AF37',rt:'satin',tl:1.6}},
+    {t:'xmas',name:'Бант · бархат',        d:{kind:'bow',w:300,rib:'#1F3B2C',rt:'velvet',tl:1}},
+    {t:'xmas',name:'Бусы · золото',        d:{kind:'beads',w:1200,h:250,bd:10,nl:2,ns:2,bc:'#D4AF37',bf:'mirror'}},
+    {t:'xmas',name:'Бусы · жемчуг',        d:{kind:'beads',w:1200,h:300,bd:14,nl:1,ns:3,bc:'#F4F1E8',bf:'matte'}},
+    {t:'xmas',name:'Бусы · серебро',       d:{kind:'beads',w:1200,h:250,bd:10,nl:3,ns:1,bc:'#C4C8CF',bf:'mirror'}}
   ]},
   {id:'text', name:'Надписи', items:[
     {t:'text',name:'Неон',           d:{text:'HAPPY\nBIRTHDAY',size:150,style:'neon',font:'serif'}},
@@ -266,8 +278,8 @@ D.PRICE = {
   k_mframe:55, k_mglass:75, k_mcyl:65, k_mset:160, k_easel_gold:45, k_easel_black:40, k_easel_table:15,
   k_lid_panel:15, k_lid_mirror:22, k_lid_marble:28, k_lid_wood:18,
   k_gift:8, k_gift_l:12, k_candelabra:35, k_csticks:30, k_lantern:18, k_nsign:60,
-  x_garl:18, x_wreath_s:20, x_wreath_m:35, x_wreath_l:60, x_base:6, x_ledw:30, x_led:12, x_psu:8, x_ball60:0.8, x_ball80:1.2, x_ball100:2,
-  x_poins:3, x_bow:4, x_ribbon:1.2, x_cone:0.4, x_icicle:0.8, x_hook:1.5,
+  x_garl:18, x_wreath_s:20, x_wreath_m:35, x_wreath_l:60, x_base:6, x_ledw:30, x_led:12, x_psu:8, x_ball40:0.5, x_ball60:0.8, x_ball80:1.2, x_ball100:2, x_ball120:3, x_ball150:4.5, x_ball200:8,
+  x_poins:3, x_bow:4, x_bowL:12, x_beads:1.5, x_ribbon:1.2, x_cone:0.4, x_icicle:0.8, x_hook:1.5,
   foilWall:3.5, sprayGlue:9, neon_m6:7.5, neon_m8:9.5, neon_psu:18, neon_clip:0.15, neon_acr:55
 };
 /* balloons inside garlands and clusters by finish; foil balloons by shape and size */
