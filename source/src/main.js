@@ -157,7 +157,7 @@ function stageK(){var z=$('#zoomer'),w=z?z.offsetWidth:0;return w?S.room.w/w:8}
 function handlesFor(el){
   if(el.type==='balloon'||el.type==='person')return [];
   if(el.type==='foil')return [];
-  if((E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind]))return ['w','e','n','ne'];
+  if((E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&el.kind!=='wreath'&&el.kind!=='led'))return ['w','e','n','ne'];
   return ['w','e','ne'];
 }
 /* the selection frame: plain HTML over the picture, moved by style only */
@@ -400,7 +400,7 @@ function renderModal(){
 function refreshProjects(){IO.listProjects().then(function(l){UI.projects=l||[];renderModal()})}
 
 /* ---------- edits ---------- */
-function isColorBind(b){return /\.(color|insColor|wall|floorC|rib|lc)$/.test(b)||/\.cols(\.\d)?$/.test(b)}
+function isColorBind(b){return /\.(color|insColor|wall|floorC|rib|lc|gc|bc|bc2|flc)$/.test(b)||/\.cols(\.\d)?$/.test(b)}
 /* hex = '' returns the colour to the palette; cmyk keeps the numbers exactly as they were typed */
 function setColor(bind,hex,cmyk){
   var p=bind.split('.'),root=p.shift(),o=root==='e'?V.sel():S,key=p.join('.');if(!o)return;
@@ -841,7 +841,7 @@ function nodeDel(el){
 /* ---------- pointer editing on the scene ---------- */
 var drag=null;
 function pt(ev){var r=$('#stage').getBoundingClientRect(),k=S.room.w/r.width;return {x:(ev.clientX-r.left)*k,y:(ev.clientY-r.top)*k,k:k}}
-function snapOf(el){return (E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape')?50:10}
+function snapOf(el){return (E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||el.type==='xmas')?50:10}
 function picked(ev){var ov=$('#ov');ov.style.pointerEvents='none';var t=document.elementFromPoint(ev.clientX,ev.clientY);ov.style.pointerEvents='';var eln=t&&t.closest?t.closest('#scn .el'):null;return eln?eln.dataset.id:null}
 function onDown(ev){
   var wrap=$('#stagewrap');if(!wrap||!wrap.contains(ev.target)||(ev.button!==undefined&&ev.button>0)||drag||pinch)return;

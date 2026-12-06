@@ -33,6 +33,7 @@ E.isFloorish = function(el){var t=el.type;
   if(t==='balloon')return !!el.string;
   if(t==='foil')return !!el.string||!(el.y>0);
   if(t==='cluster'||(t==='flora'&&el.shape==='pile'))return !(el.y>0);
+  if(t==='xmas')return el.kind==='arch'&&!(el.y>0);
   return false};
 E.isTie = function(el){return el.type==='drape'&&(el.kind==='tie'||el.kind==='tie2')};
 E.isBackdrop = function(el){return el.type==='drape'&&(el.kind==='backdrop'||(E.isTie(el)&&el.bst!==false))};   // a tied curtain on its own stand stands like a fabric backdrop
@@ -648,6 +649,7 @@ E.calc = function(S){
     rw('fl_sprig','Ветка зелени искусственная, 60 см','эвкалипт, папоротник, рускус',lfBy.green||0,'шт'),rw('fl_gold','Ветка с золотыми листьями, 60 см','декоративные листья с напылением',lfBy.gold||0,'шт')]
     .concat(Object.keys(fab).sort().map(function(k){var fb=k.split(' ')[0],F=D.FAB[fb];return rw(F[2],'Ткань · '+F[0].toLowerCase()+', рулон '+String(F[1]).replace('.',',')+' м',k.split(' ')[1]+'; провис, сборка и 30 см на пол учтены',Math.round(fab[k]*10)/10,'м')}))
     .concat([rw('k_tieback','Подхват для ткани: лента или шнур, крючок','по одному на каждую сторону с подхватом',tbk,'шт'),rw('k_bstand','Стойка для тканевого фона, телескопическая','перекладина до 3 м, высота до 3 м; по одной на каждые 3 м ширины',bst,'шт')]),'k');
+  grp('xmas','Новогодний декор',E.xmasRows?E.xmasRows(S,rw):[],'k');
   // neon shapes: tube by tube size and colour, 0.1 m per shape for the ends, bought by the half metre; one 12 V supply with dimmer per shape
   var neo=S.els.filter(function(e){return e.type==='neon'&&!e.hide}),nBy={},nRaw=0,nW=0,nClip=0,nAcr=0;
   neo.forEach(function(e){var L=E.neonLen(e)/1000,k=(D.NEON_TUBE[e.tube]?e.tube:'l')+' '+(e.color||'#FFFFFF').toUpperCase();nBy[k]=nBy[k]||{len:0,n:0};nBy[k].len+=L;nBy[k].n++;nRaw+=L;nW+=L*(e.tube==='s'?7:10);

@@ -371,6 +371,7 @@ SC.render = function(S,R,opt){
   rdefs.floor='<linearGradient id="'+uid+'-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+SC.dark(fc,.05)+'"/><stop offset="1" stop-color="'+SC.lite(fc,.35)+'"/></linearGradient>';
   defs.sh='<filter id="'+uid+'-sh" x="-20%" y="-10%" width="150%" height="130%"><feDropShadow dx="26" dy="14" stdDeviation="22" flood-color="#1b1408" flood-opacity=".3"/></filter>';
   defs.sh2='<filter id="'+uid+'-sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="10" dy="8" stdDeviation="10" flood-color="#1b1408" flood-opacity=".28"/></filter>';
+  defs.xglow='<filter id="'+uid+'-xglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>';
   defs.neon='<filter id="'+uid+'-neon" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
 
   function needSeq(){if(defs.seq)return;var rq=SC.rng(77),cells='';for(var qy=0;qy<10;qy++)for(var qx=0;qx<10;qx++){var v=rq(),wht=v>.45;cells+='<rect x="'+(qx*30+1.5)+'" y="'+(qy*30+1.5)+'" width="27" height="27" rx="3" fill="'+(wht?'#fff':'#000')+'" opacity="'+n1(wht?(v-.45)*1.3:(.45-v)*.75)+'"/>'}
@@ -401,7 +402,7 @@ SC.render = function(S,R,opt){
       o.push('<path d="M'+q.map(function(p){return n1(p[0])+','+n1(p[1])}).join(' L')+' Z" fill="url(#'+uid+'-mat)"/>')}
     o.push('<rect x="0" y="'+H+'" width="'+W+'" height="30" fill="#000" opacity=".07"/>');
     // contact shadows of what stands on the floor (a layer of their own on the stage: they change while things move)
-    ord.forEach(function(ei){var e=S.els[ei];if(e.hide||e.y>0||e.type==='garland'||e.type==='drape'||(e.type==='flora'&&e.shape!=='pile'))return;var pb=SC.box(S,e.x,0,e.w,e.h,zm[e.id]);
+    ord.forEach(function(ei){var e=S.els[ei];if(e.hide||e.y>0||e.type==='garland'||e.type==='drape'||e.type==='xmas'||(e.type==='flora'&&e.shape!=='pile'))return;var pb=SC.box(S,e.x,0,e.w,e.h,zm[e.id]);
       shd.push('<ellipse cx="'+n1(pb.x+pb.w/2)+'" cy="'+n1(pb.y+pb.h-6*pb.s)+'" rx="'+n1(pb.w*.52)+'" ry="'+n1(Math.max(14,Math.min(90,pb.w*.07)))+'" fill="#1b1408" opacity="'+(E.isBg(e)?.16:.22)+'"/>')});
     if(!opt.parts)o.push(shd.join(''));
   }
@@ -492,6 +493,7 @@ SC.render = function(S,R,opt){
       else{s+='<circle cx="'+n1(w/2)+'" cy="'+n1(h/2)+'" r="'+n1(w/2)+'" fill="'+bgrad(fc,'chrome')+'"/>'}
       s+='</g>';
     }
+    else if(el.type==='xmas'){s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent"/>'+SC.xmas(el,{uid:uid,bgrad:bgrad})}
     else if(el.type==='flora'){
       var fq=E.floraPlan(el),lay2=SC.flora(el,fq),fcs=(el.cols&&el.cols.length?el.cols:[pal.bal[3],pal.c[3],pal.bal[4]]);
       s+='<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent" pointer-events="none"/><g filter="url(#'+uid+'-sh2)">';

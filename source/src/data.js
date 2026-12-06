@@ -78,6 +78,17 @@ D.GROUPS = [
     {t:'drape',name:'Две шторы с подхватами',d:{kind:'tie2',w:2800,h:2600,color:'#6B1F2E',fab:'velvet',tb:'band',pts:[[.42,0],[.06,.55],[.2,1],[.58,0],[.94,.55],[.8,1]]}},
     {t:'drape',name:'Асимметричный свес',d:{kind:'tie',w:2000,h:2600,color:'#F4E9EC',fab:'chiffon',tb:'none',pts:[[1,.12],[.06,.86],[.42,1]]}}
   ]},
+  {id:'xmas', name:'Новый год', items:[
+    {t:'xmas',name:'Арка из хвои с огнями', d:{kind:'arch',shape:'round',w:1700,h:2500,t:380,gr:'pine',lt:true,ltc:'warm',ltd:2}},
+    {t:'xmas',name:'Арка с пуансеттиями',  d:{kind:'arch',shape:'round',w:2200,h:2800,t:480,gr:'pine',fl:true,flc:'#B3122E',bl:true,bc:'#B3122E',bc2:'#D4AF37',bs:100,lt:true,ltc:'warm',ltd:1}},
+    {t:'xmas',name:'П-образная арка у двери',d:{kind:'arch',shape:'rect',w:1500,h:2400,t:320,gr:'mix',cn:true,bw:true,rib:'#B3122E',lt:true,ltc:'warm',ltd:2}},
+    {t:'xmas',name:'Навес под потолком',   d:{kind:'canopy',w:3000,h:1500,t:420,gr:'pine',bl:true,bc:'#B3122E',bs:100,bw:true,rib:'#B3122E'}},
+    {t:'xmas',name:'Гирлянда-провис',      d:{kind:'swag',w:2400,h:650,t:300,gr:'pine',bl:true,bc:'#D4AF37',bc2:'#B3122E',bs:60,bw:true,rib:'#B3122E',lt:true,ltc:'warm',ltd:2}},
+    {t:'xmas',name:'Венок с шишками',      d:{kind:'wreath',w:600,tp:26,gr:'mix',cn:true,bw:true,rib:'#1F3B2C'}},
+    {t:'xmas',name:'Морозный венок',       d:{kind:'wreath',w:600,tp:28,gr:'frost',bl:true,bc:'#F4F4F2',bc2:'#C4C8CF',bs:60,cn:true,ic:true}},
+    {t:'xmas',name:'Венок с шарами и огнями',d:{kind:'wreath',w:700,tp:28,gr:'pine',bl:true,bc:'#B3122E',bc2:'#D4AF37',bs:60,bw:true,rib:'#B3122E',lt:true,ltc:'warm',ltd:2}},
+    {t:'xmas',name:'LED-венок',            d:{kind:'led',w:500,ltc:'warm',ltd:3}}
+  ]},
   {id:'text', name:'Надписи', items:[
     {t:'text',name:'Неон',           d:{text:'HAPPY\nBIRTHDAY',size:150,style:'neon',font:'serif'}},
     {t:'text',name:'Золотые буквы',  d:{text:'LOVE',size:260,style:'gold',font:'serif'}},
@@ -176,7 +187,7 @@ D.NEON_GLOW = ['Без свечения','Слабое','Среднее','Сил
 D.NEON_BASE = {clips:'Клипсы на фон',acrylic:'Прозрачный акрил'};
 D.NEON_COLS = [['#FFE3A6','Тёплый белый'],['#F4F7FF','Холодный белый'],['#FF5FA2','Розовый'],['#FF3B3B','Красный'],['#FF8A3B','Оранжевый'],['#FFD23B','Жёлтый'],['#39E58C','Зелёный'],['#8FD3FF','Ледяной'],['#3BA3FF','Синий'],['#B36BFF','Фиолетовый']];
 D.SEQ = {gold:{name:'Золото',c:'#D4AF37'},silver:{name:'Серебро',c:'#C9CDD4'},pink:{name:'Розовый',c:'#E9A3B7'},cham:{name:'Хамелеон',c:'#CDB4F0'},custom:{name:'Свой цвет',c:'#D4AF37'}};
-D.TYPE_NAME = {neon:'Неон',foil:'Фольгированный шар',flora:'Цветы',drape:'Ткань',arch:'Арка',portal:'Портал с нишей',uarch:'Открытая арка',harch:'Полуарка',rect:'Панель',balloon:'Шар',pic:'Картинка',circle:'Круг',garland:'Гирлянда',cluster:'Кластер шаров',text:'Надпись',sym:'Символ',prop:'Реквизит'};
+D.TYPE_NAME = {xmas:'Новогодний декор',neon:'Неон',foil:'Фольгированный шар',flora:'Цветы',drape:'Ткань',arch:'Арка',portal:'Портал с нишей',uarch:'Открытая арка',harch:'Полуарка',rect:'Панель',balloon:'Шар',pic:'Картинка',circle:'Круг',garland:'Гирлянда',cluster:'Кластер шаров',text:'Надпись',sym:'Символ',prop:'Реквизит'};
 D.KIND_NAME = {hanukkiah:'Ханукия',magen:'Звезда Давида',star:'Звезда',heart:'Сердце',rings:'Кольца',moon:'Полумесяц',snow:'Снежинка',cloud:'Облако',tree:'Ёлка',pumpkin:'Тыква',digit:'Цифра',
                gifts:'Подарочные коробки',candles:'LED-свечи',dreidel:'Дрейдл',plinths:'Тумбы-цилиндры',pampas:'Ваза с пампасом',
                shell:'Ракушка',starfish:'Морская звезда',podr:'Подиум круглый',podq:'Подиум прямоугольный',plc:'Тумба-цилиндр',plq:'Тумба прямоугольная',mframe:'Тумба-рама металлическая',mglass:'Тумба-рама со стеклом',mcyl:'Каркасная тумба-цилиндр',mset:'Набор тумб-рам',gift:'Подарочная коробка',giftpile:'Гора подарков',candelabra:'Канделябр',csticks:'Подсвечники',lantern:'Фонарь со свечой',ngift:'Неон «подарок»',nheart:'Неон «сердце»',nstar:'Неон «звезда»',nmagen:'Неон «звезда Давида»',nmoon:'Неон «полумесяц»',easel:'Стойка-приветствие',table:'Сладкий стол'};
@@ -255,6 +266,8 @@ D.PRICE = {
   k_mframe:55, k_mglass:75, k_mcyl:65, k_mset:160, k_easel_gold:45, k_easel_black:40, k_easel_table:15,
   k_lid_panel:15, k_lid_mirror:22, k_lid_marble:28, k_lid_wood:18,
   k_gift:8, k_gift_l:12, k_candelabra:35, k_csticks:30, k_lantern:18, k_nsign:60,
+  x_garl:18, x_wreath_s:20, x_wreath_m:35, x_wreath_l:60, x_base:6, x_ledw:30, x_led:12, x_psu:8, x_ball60:0.8, x_ball80:1.2, x_ball100:2,
+  x_poins:3, x_bow:4, x_ribbon:1.2, x_cone:0.4, x_icicle:0.8, x_hook:1.5,
   foilWall:3.5, sprayGlue:9, neon_m6:7.5, neon_m8:9.5, neon_psu:18, neon_clip:0.15, neon_acr:55
 };
 /* balloons inside garlands and clusters by finish; foil balloons by shape and size */

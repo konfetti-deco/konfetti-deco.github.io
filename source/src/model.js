@@ -48,6 +48,7 @@ M.fit = function(el){
     if(E.isTie(el)){var tn=D.TIE_PTS[el.kind].length;if(!E.validPts(el.pts)||el.pts.length!==tn)el.pts=D.TIE_PTS[el.kind].map(function(q){return q.slice()});else el.pts=el.pts.map(function(q,i){var r=i%3;return [Math.max(0,Math.min(1,+q[0])),r===2?1:Math.max(0,Math.min(r===1?.95:.85,+q[1]))]});if(!D.TIE_NAME[el.tb])el.tb='band'}
     else{delete el.pts;delete el.tb}}
   if(el.type==='neon')M.neonFit(el);
+  if(el.type==='xmas'&&M.xmasFit)M.xmasFit(el);
   if(el.type==='garland'){var fp=E.validPts(el.pts);el.w=Math.max(fp?200:300,Math.round(el.w));el.h=Math.max(fp?200:600,Math.round(el.h))}
   if(el.type==='text'){var c=el.x+(el.w||0)/2,s=M.textSize(el);el.w=s.w;el.h=s.h;if(isFinite(c)&&el._c!==false)el.x=Math.round(c-el.w/2)}
   return el;
@@ -60,7 +61,7 @@ M.neonFit = function(el){
     if(el.kind==='rect'){el.r=Math.max(0,Math.min(Math.round(Math.min(el.w,el.h)/2),Math.round(+el.r||0)));delete el.arc}
     else{el.arc=Math.max(30,Math.min(360,Math.round((+el.arc||360)/5)*5));delete el.r}}
   return el};
-M.canRot = function(el){return !E.isBg(el)&&el.type!=='person'&&!(el.type==='neon'&&el.kind==='line')&&el.type!=='garland'&&el.type!=='flora'&&el.type!=='drape'};
+M.canRot = function(el){return !E.isBg(el)&&el.type!=='person'&&!(el.type==='neon'&&el.kind==='line')&&el.type!=='garland'&&el.type!=='flora'&&el.type!=='drape'&&el.type!=='xmas'};
 M.isPath = function(el){return E.isTie(el)||el.type==='garland'||(el.type==='flora'&&el.shape!=='pile')||(el.type==='neon'&&el.kind==='line')};
 M.floorOnly = function(el){return false};   // since version 13 everything moves freely: height and depth are the element's own
 /* depth of a new element from the scene around it */
@@ -91,6 +92,7 @@ M.make = function(S,type,d,at){
   el.x=Math.round(cx-el.w/2);
   if(at&&at.y!=null)el.y=at.y;
   else if((E.isBg(el)&&el.type!=='circle')||((el.type==='sym'||el.type==='pic')&&el.mount==='floor')||el.type==='prop'||el.type==='person'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||(el.type==='foil'&&!el.string)||(el.type==='text'&&(el.style==='marquee'||el.stand==='floor')))el.y=el.type==='text'&&el.stand==='floor'?Math.max(900,Math.round((main?main.h*.45:1200))):0;
+  else if(el.type==='xmas')el.y=M.xmasY(S,el,main);
   else if(el.type==='drape'&&(el.kind==='backdrop'||E.isTie(el)))el.y=0;
   else if(el.type==='drape')el.y=main?Math.max(0,main.y+main.h-el.h+100):Math.max(0,S.room.h-el.h-300);
   else el.y=main?Math.round(main.y+main.h*0.6-el.h/2):Math.round(S.room.h*0.5);
@@ -141,12 +143,12 @@ M.autoInk = function(S){
     var want=lum>.62?'gold':'neon';if(t.style!==want){t.style=want;M.fit(t)}});
 };
 /* bring a loaded project to the current shape: fill missing settings, drop what cannot be drawn */
-M.TYPES = {person:1,neon:1,arch:1,portal:1,uarch:1,harch:1,rect:1,circle:1,garland:1,cluster:1,text:1,sym:1,prop:1,balloon:1,pic:1,foil:1,flora:1,drape:1};
+M.TYPES = {person:1,neon:1,arch:1,portal:1,uarch:1,harch:1,rect:1,circle:1,garland:1,cluster:1,text:1,sym:1,prop:1,balloon:1,pic:1,foil:1,flora:1,drape:1,xmas:1};
 M.normalize = function(o){
   var d=M.defaults(),k,j;if(!o||typeof o!=='object'||!Array.isArray(o.els))return null;
   for(k in d){if(o[k]===undefined||o[k]===null)o[k]=d[k];
     else if(typeof d[k]==='object'&&!Array.isArray(d[k])){if(typeof o[k]!=='object')o[k]=d[k];else for(j in d[k])if(o[k][j]===undefined||o[k][j]===null||(typeof d[k][j]==='number'&&!isFinite(+o[k][j])))o[k][j]=d[k][j]}}
-  o.els=o.els.filter(function(e){return e&&M.TYPES[e.type]&&isFinite(+e.x)&&isFinite(+e.y)&&isFinite(+e.w)&&((e.type!=='sym'&&e.type!=='prop')||D.ASPECT[e.kind])&&(e.type!=='garland'||D.GSHAPE_NAME[e.shape])&&(e.type!=='flora'||D.GSHAPE_NAME[e.shape]||e.shape==='pile')&&(e.type!=='text'||(D.STYLE_NAME[e.style]&&D.FONTS[e.font]))});
+  o.els=o.els.filter(function(e){return e&&M.TYPES[e.type]&&isFinite(+e.x)&&isFinite(+e.y)&&isFinite(+e.w)&&((e.type!=='sym'&&e.type!=='prop')||D.ASPECT[e.kind])&&(e.type!=='garland'||D.GSHAPE_NAME[e.shape])&&(e.type!=='flora'||D.GSHAPE_NAME[e.shape]||e.shape==='pile')&&(e.type!=='text'||(D.STYLE_NAME[e.style]&&D.FONTS[e.font]))&&(e.type!=='xmas'||D.XKIND[e.kind])});
   o.els.forEach(function(e){if(!e.id)e.id=M.uid();e.x=+e.x;e.y=+e.y;e.w=+e.w;if(e.h!==undefined)e.h=+e.h||e.w;
     if(e.type==='portal'){e.nw=+e.nw||e.w*.6;e.nh=+e.nh||e.h*.7;e.ny=+e.ny||0;e.insert=e.insert||'slats'}
     if(e.type==='uarch')e.t=+e.t||160;if(e.type==='balloon'){e.size=+e.size;if(!D.FIN_NAME[e.fin])e.fin='latex'}if(e.type==='pic'){e.ar=+e.ar>0?+e.ar:1;e.im=String(e.im||'');if(e.im0!==undefined)e.im0=String(e.im0);if(e.cut!==undefined)e.cut=+e.cut||0;if(e.name!==undefined)e.name=String(e.name).slice(0,40)}
@@ -161,6 +163,7 @@ M.normalize = function(o){
     if(e.type==='flora'||e.type==='drape'||e.type==='foil'){if(e.cols&&!(Array.isArray(e.cols)&&e.cols.every(function(c){return /^#[0-9a-fA-F]{6}$/.test(c)})))delete e.cols;if(e.n!==undefined){e.n=Math.round(+e.n);if(!(e.n>0))delete e.n;else e.n=Math.min(400,e.n)}}
     if(e.type==='flora'){if(e.pts!==undefined&&(!E.validPts(e.pts)||e.shape==='pile'))delete e.pts;if(e.pts)e.pts=e.pts.map(function(q){return [+q[0],+q[1]]});if(e.shape==='free'&&!e.pts)e.shape='corner'}
     if(e.type==='drape'){e.fab=E.fabOf(e);e.sheer=e.fab==='chiffon'}
+    if(e.type==='xmas'){if(e.t!==undefined)e.t=+e.t;if(e.h!==undefined)e.h=+e.h;M.xmasFit(e)}
     if(e.type==='flora'){if(e.fl!==undefined&&!D.FL_NAME[e.fl])delete e.fl;if(e.leaf!==undefined&&!D.LEAF_NAME[e.leaf])delete e.leaf}
     if(e.type==='prop'){
       if(e.kind==='easel'){if(!D.EASEL_NAME[e.design])e.design='wood';if(['rect','arch','round'].indexOf(e.board)<0)e.board='rect';e.flw=!!e.flw}

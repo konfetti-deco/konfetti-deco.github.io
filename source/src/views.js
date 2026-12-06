@@ -15,6 +15,7 @@ V.elName = function(el){
   if(el.type==='balloon')return 'Шар '+el.size+'″ · '+D.FIN_NAME[el.fin].toLowerCase();
   if(el.type==='pic')return el.name||'Картинка';
   if(el.type==='foil')return 'Фольга · '+D.FOIL_NAME[el.kind]+(el.text&&(el.kind==='digit'||el.kind==='letter')?' «'+el.text+'»':'')+' '+el.size+'″';
+  if(el.type==='xmas')return V.xmasName(el);
   if(el.type==='flora')return (el.kind==='greens'?'Зелень':'Цветы')+' · '+(el.shape==='pile'?'букет':D.GSHAPE_NAME[el.shape].toLowerCase());
   if(el.type==='drape'){if(el.kind==='tie'&&E.validPts(el.pts))return D.DRAPE_NAME.tie+(el.pts[1][0]>el.pts[0][0]?' справа':' слева');return D.DRAPE_NAME[el.kind]}
   if(el.type==='neon')return 'Неон · '+(el.kind==='ring'&&(+el.arc||360)<360?'дуга':D.NEON_KIND[el.kind].toLowerCase());
@@ -174,6 +175,8 @@ V.con.secs.insp = function(){
       U.num('e.n',el.kind==='greens'?'Веток зелени':'Цветов',el.kind==='greens'?fq.sprigs:fq.flowers,{step:1,min:1,max:400})+(+el.n>0?'<div class="fld"><span class="fl">Задано вручную</span><button type="button" class="btn" data-set="e.n" data-val="0" data-n="1">Считать само</button></div>':'')]);
     if(el.kind!=='greens')G.push(['Цвета цветов','<div class="fld full ced"><span class="fl">Три цвета: основной, второй и акцент</span><div class="sws">'+fcols.slice(0,3).map(function(cc,i){return '<button type="button" class="sw big" style="--c:'+cc+'" data-act="ced" data-id="e.cols.'+i+'" aria-pressed="'+(fci===i)+'" aria-label="Цвет '+(i+1)+': '+cc+'"></button>'}).join('')+'</div>'+(fci>=0&&fci<3?V.cmykPanel('e.cols.'+fci,fcols[fci]):'')+'</div>']);
     stats='<div class="grid stats">'+(fq.flowers?U.stat(fq.flowers+' шт','цветов'):'')+U.stat(fq.sprigs+' шт','веток зелени')+(pile?'':U.stat(U.n(fq.len,2)+' м','длина по линии'))+'</div>';
+  } else if(el.type==='xmas'){
+    stats=V.xmasInsp(el,G,xy);
   } else if(el.type==='drape'){
     G.push(['Ткань',U.segf('Вид',U.seg('e.kind',el.kind,[['backdrop','Фон на стойке'],['swag','Драпировка сверху'],['curtain','Шторы по бокам'],['veil','Вуаль на фон'],['tie','Штора с подхватом'],['tie2','Две шторы с подхватами']],{scroll:true}),'full')+
       (E.isTie(el)?U.segf('Подхват',U.seg('e.tb',el.tb||'band',Object.keys(D.TIE_NAME).map(function(k){return [k,D.TIE_NAME[k]]})),'full')+(el.kind==='tie'?'<div class="fld"><span class="fl">Сторона</span><button type="button" class="btn" data-act="flip">'+U.ico.flip+' Отразить</button></div>':'')+'<div class="fld full">'+U.tog('e.bst',el.bst!==false,'На своей стойке')+'</div><p class="muted small full">Зелёные точки на сцене меняют форму: край свеса (по верху или по боку), подхват и конец шлейфа на полу. Ручки рамки меняют ширину и высоту, форма растягивается вместе с ними.</p>':'')+
@@ -242,7 +245,7 @@ V.con.secs.insp = function(){
 
 V.elColor = function(el){var pal=D.pal(S.palette);
   if(E.isBg(el))return SC.bgColor(el,pal);if(el.type==='garland'||el.type==='cluster')return (el.cols||pal.bal)[0];
-  if(el.type==='text')return el.color||(el.style==='gold'?SC.GOLD:el.style==='flat'?'#1B1F1D':pal.ink);if(el.type==='pic')return '#B9B4A8';if(el.type==='flora')return el.kind==='greens'?'#5C7F68':(el.cols||[pal.bal[3]])[0];if(el.type==='drape')return el.color||'#F4E9EC';if(el.type==='neon')return el.color;
+  if(el.type==='text')return el.color||(el.style==='gold'?SC.GOLD:el.style==='flat'?'#1B1F1D':pal.ink);if(el.type==='pic')return '#B9B4A8';if(el.type==='flora')return el.kind==='greens'?'#5C7F68':(el.cols||[pal.bal[3]])[0];if(el.type==='drape')return el.color||'#F4E9EC';if(el.type==='neon')return el.color;if(el.type==='xmas')return el.kind==='led'?'#FFD27A':(el.gc||D.XGR_C[el.gr]||'#2F5A3E');
   if(el.type==='person')return el.color||D.PERSON_COL;
   return el.color||(el.type==='balloon'?pal.bal[0]:SC.GOLD)};
 V.con.secs.layers = function(){
@@ -583,7 +586,7 @@ V.client.secs.text = function(){
 };
 
 /* =================================== workspace (v20): Photoshop-style =================================== */
-V.TOOLS = [['bg','tbg','Фоны','арки, панели, круг, покрытия',['bg']],['air','tair','Шары','гирлянды, кластеры, одиночные, фольга',['air']],['flora','tflora','Цветы и ткань','цветы, зелень, ткань',['flora']],
+V.TOOLS = [['bg','tbg','Фоны','арки, панели, круг, покрытия',['bg']],['air','tair','Шары','гирлянды, кластеры, одиночные, фольга',['air']],['flora','tflora','Цветы и ткань','цветы, зелень, ткань',['flora']],['xmas','txmas','Новый год','арки и венки из хвои, навес, огни, шары, банты',['xmas']],
   ['text','ttext','Надписи','неон, золото, рукописные',['text']],['neon','tneon','Неон','круг, дуга, прямоугольник, полоса',['neon']],['deco','tdeco','Декор','символы, тумбы, подарки, реквизит',['sym','stand','gift','prop']],
   ['pic','tpic','Картинки','свои файлы: персонажи, логотипы',['pic']],['mine','tmine','Мои шаблоны','сохранённые фигуры и наборы',['mine']],
   ['people','tpeople','Люди для масштаба','мужчина 180, женщина 160, ребёнок 116 см',['people']]];
@@ -662,7 +665,7 @@ V.optbar = function(){
       f('g.x','X',gb.x0,50,'Левый край группы от стены, мм')+f('g.y','↑',gb.y0,50,'Низ группы от пола, мм',0)+f('g.z','⤢',gz,50,'Ближняя к стене часть группы, мм',0,E.ZMAX)+
       '<span class="sp"></span>'+ib('copy','clip','Копировать (Ctrl+C)')+ib('gdup','copy','Дублировать (Ctrl+D)')+ib('lib-open','star','В мои шаблоны')+ib('glock','lock','Закрепить или открепить группу')+ib('ghide','eyeoff','Скрыть группу')+ib('gdel','del','Удалить выбранные (Del)','dng')+ib('gclear','x','Снять выделение (Esc)')}
   if(!el)return '<span class="ohint">Ничего не выбрано — коснитесь элемента на сцене или добавьте его инструментами слева</span>';
-  var big=E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape',st=big?50:10,free=(E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind]);
+  var big=E.isBg(el)||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||el.type==='xmas',st=big?50:10,free=(E.isBg(el)&&el.type!=='circle')||el.type==='neon'||el.type==='garland'||el.type==='cluster'||el.type==='flora'||el.type==='drape'||(el.type==='prop'&&D.FREE_H[el.kind])||(el.type==='xmas'&&el.kind!=='wreath'&&el.kind!=='led');
   f=function(bind,lab,v,step,t,min,max){return '<label class="nf" title="'+t+'"><b data-scrub="'+bind+'" data-sstep="'+step+'">'+lab+'</b><input type="number" inputmode="decimal" step="any" id="ob-'+bind.slice(2)+'" data-bind="'+bind+'" value="'+Math.round(v*10)/10+'"'+(min!=null?' min="'+min+'"':'')+(max!=null?' max="'+max+'"':'')+'></label>'};
   var h='<span class="onm" title="'+U.esc(V.elName(el))+'">'+U.esc(V.elName(el))+'</span><span class="sep"></span>';
   if(el.type==='text')h+=f('e.size','Буквы',el.size,10,'Высота букв, мм',40,600);
